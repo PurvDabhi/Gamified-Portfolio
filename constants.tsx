@@ -100,7 +100,7 @@ export const PROJECTS: Project[] = [
     date: '08/2025',
     tags: ['Dashboard', 'UI System', 'Interactive'],
     xp: 870,
-    link: { url: 'https://www.figma.com/proto/5YNd1ZeSZN5E8EnKCLAhro/TOUR_WEB?page-id=0%3A1&node-id=1394-289&p=f&viewport=610%2C300%2C0.03&t=8rlH4GujvZFgml3y-1&scaling=min-zoom&content-scaling=fixed', type: 'figma' }
+    link: { url: 'https://www.figma.com/design/5YNd1ZeSZN5E8EnKCLAhro/TOUR_WEB?node-id=0-1&t=e1ZfVUB1DkO9nRgF-1', type: 'figma' }
   },
   {
     id: 'autotestify',
@@ -122,6 +122,17 @@ export const PROJECTS: Project[] = [
     xp: 880,
     link: { url: 'https://github.com/PurvDabhi/Task-Management-App', type: 'github' }
   },
+  {
+    id: 'hoyolab-clone',
+    title: 'Hoyolab Clone',
+    category: 'Figma Design',
+    description: 'Designed a mobile UI clone of Hoyolab in Figma with attention to detail and interactive elements.',
+    date: '07/2025',
+    tags: ['Figma', 'Mobile Design', 'Clone'],
+    xp: 880,
+    link: { url: 'https://www.figma.com/design/McRqStgrMOJe68FR39yr1J/Hoyolab-Redesign?node-id=0-1&t=qzFNOwdWcpEARjT3-1', type: 'github' }
+  },
+  
   {
     id: 'chaturanga',
     title: 'Chaturanga',
