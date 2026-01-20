@@ -53,34 +53,14 @@ export const PROJECTS: Project[] = [
     link: { url: 'https://www.figma.com/proto/11HIgwjufnNepKGkWo8FQA/Vikalp?page-id=0%3A1?node-id=11-11', type: 'figma' }
   },
   {
-    id: 'carousel-slider',
-    title: 'Carousel Slider',
-    category: 'Figma Prototype',
-    description: 'Made a carousel slider prototype in Figma with smooth transitions and interactive elements.',
-    date: '10/2025',
-    tags: ['Figma', 'Product', 'Carousel'],
-    xp: 970,
-    link: { url: 'https://www.figma.com/design/dashboard-ecommerce', type: 'figma' }
-  },
-  {
-    id: 'hero-landing-page',
-    title: 'Hero Landing Page',
-    category: 'Hero Page Design',
-    description: 'Made a hero landing page in Figma with a clean, modern design and interactive elements.',
-    date: '12/2024',
-    tags: ['Hero', 'Landing Page', 'Dashboard'],
-    xp: 960,
-    link: { url: 'https://www.figma.com/proto/7h6DROhAIDIUPg5F8PRpdI/Hero-Landing-Page?page-id=0%3A1&node-id=1-2&p=f&viewport=50%2C25%2C0.65&t=KPLp3gOlg2RDyyvm-1&scaling=min-zoom&content-scaling=fixed', type: 'figma' }
-  },
-  {
-    id: 'chaturanga',
-    title: 'Chaturanga',
-    category: 'Multiplayer Engine',
-    description: 'Developed a scalable backend with Node.js & Socket.IO for live synchronization. Handled server maintenance and real-time troubleshooting.',
-    date: '01/2025',
-    tags: ['Node.js', 'Socket.IO', 'Real-time'],
-    xp: 950,
-    link: { url: 'https://github.com/PurvDabhi/Online-Multiplayer-Game--Chess-Chaturanga-', type: 'github' }
+    id: 'mantavya-news',
+    title: 'Mantavya News',
+    category: 'News Portal',
+    description: 'Redesigned the website UI/UX workflow to deliver a more intuitive and user-friendly experience for a 24/7 news platform.',
+    date: '12/2025',
+    tags: ['UI/UX', 'Redesign', 'News'],
+    xp: 890,
+    link: { url: 'https://www.figma.com/design/McRqStgrMOJe68FR39yr1J', type: 'figma' }
   },
   {
     id: 'ev-product-page',
@@ -93,14 +73,14 @@ export const PROJECTS: Project[] = [
     link: { url: 'https://www.figma.com/proto/6cbqTxR0PECwymRhIA6KTn/EV-Product-Page?page-id=1669%3A162202&node-id=601-9&p=f&viewport=25%2C40%2C0.57&t=ofFHQW0Nj4yoFMhb-1&scaling=scale-down&content-scaling=fixed', type: 'figma' }
   },
   {
-    id: 'mantavya-news',
-    title: 'Mantavya News',
-    category: 'News Portal',
-    description: 'Redesigned the website UI/UX workflow to deliver a more intuitive and user-friendly experience for a 24/7 news platform.',
-    date: '12/2025',
-    tags: ['UI/UX', 'Redesign', 'News'],
-    xp: 890,
-    link: { url: 'https://www.figma.com/design/McRqStgrMOJe68FR39yr1J', type: 'figma' }
+    id: 'carousel-slider',
+    title: 'Carousel Slider',
+    category: 'Figma Prototype',
+    description: 'Made a carousel slider prototype in Figma with smooth transitions and interactive elements.',
+    date: '10/2025',
+    tags: ['Figma', 'Product', 'Carousel'],
+    xp: 970,
+    link: { url: 'https://www.figma.com/design/dashboard-ecommerce', type: 'figma' }
   },
   {
     id: 'mediahub',
@@ -133,14 +113,34 @@ export const PROJECTS: Project[] = [
     link: { url: 'https://github.com/PurvDabhi/Autotestify', type: 'github' }
   },
   {
-    id: 'task-management',
-    title: 'Task Manager',
+    id: 'task-management-app',
+    title: 'Task Management App',
     category: 'Full-Stack App',
     description: 'Full-Stack To-Do app with secure authentication and data filtering. Applied MongoDB and API integration.',
     date: '04/2025',
     tags: ['MERN', 'Auth', 'MongoDB'],
     xp: 880,
-    link: { url: 'https://github.com/PurvDabhi/Task-Manager', type: 'github' }
+    link: { url: 'https://github.com/PurvDabhi/Task-Management-App', type: 'github' }
+  },
+  {
+    id: 'chaturanga',
+    title: 'Chaturanga',
+    category: 'Multiplayer Engine',
+    description: 'Developed a scalable backend with Node.js & Socket.IO for live synchronization. Handled server maintenance and real-time troubleshooting.',
+    date: '01/2025',
+    tags: ['Node.js', 'Socket.IO', 'Real-time'],
+    xp: 950,
+    link: { url: 'https://github.com/PurvDabhi/Online-Multiplayer-Game--Chess-Chaturanga-', type: 'github' }
+  },
+  {
+    id: 'hero-landing-page',
+    title: 'Hero Landing Page',
+    category: 'Hero Page Design',
+    description: 'Made a hero landing page in Figma with a clean, modern design and interactive elements.',
+    date: '12/2024',
+    tags: ['Hero', 'Landing Page', 'Dashboard'],
+    xp: 960,
+    link: { url: 'https://www.figma.com/proto/7h6DROhAIDIUPg5F8PRpdI/Hero-Landing-Page?page-id=0%3A1&node-id=1-2&p=f&viewport=50%2C25%2C0.65&t=KPLp3gOlg2RDyyvm-1&scaling=min-zoom&content-scaling=fixed', type: 'figma' }
   },
   {
     id: 'pokedex',
