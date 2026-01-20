@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purv Dabhi | Prowler Protocol</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { 
+          font-family: 'JetBrains Mono', monospace; 
+          cursor: none; 
+          background-color: #020202; 
+          overflow-x: hidden;
+        }
+        .comic-font { font-family: 'Bangers', system-ui; }
+        
+        /* Halftone Pattern Overlay */
+        body::before {
+          content: "";
+          position: fixed;
+          inset: 0;
+          background-image: radial-gradient(#1a1a1a 1px, transparent 0);
+          background-size: 4px 4px;
+          pointer-events: none;
+          z-index: 999;
+          opacity: 0.2;
+        }
+
+        .comic-panel {
+          position: relative;
+          background: #080808;
+          border: 3px solid #fff;
+          box-shadow: 8px 8px 0px #9d00ff;
+          transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .comic-panel:hover {
+          transform: translate(-4px, -4px);
+          box-shadow: 12px 12px 0px #39ff14;
+        }
+
+        .halftone-bg {
+          background-image: radial-gradient(circle, #222 10%, transparent 10%);
+          background-size: 10px 10px;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #020202; }
+        ::-webkit-scrollbar-thumb { background: #9d00ff; }
+        ::-webkit-scrollbar-thumb:hover { background: #39ff14; }
+    </style>
+</head>
+<body class="bg-[#020202] text-white selection:bg-purple-900 selection:text-green-400">
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
