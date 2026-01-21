@@ -11,7 +11,7 @@ export interface Project {
   worldY?: number;
   link?: {
     url: string;
-    type: 'github' | 'figma' | 'external';
+    type: 'github' | 'figma' | 'external' | 'live';
   };
 }
 
@@ -26,4 +26,5 @@ export interface Achievement {
   title: string;
   description: string;
   unlocked: boolean;
+  link?: string;
 }

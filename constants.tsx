@@ -8,7 +8,7 @@ export const PROFILE_DATA = {
   email: "purvmdabhi@gmail.com",
   linkedin: "https://linkedin.com/in/purv-dabhi",
   github: "https://github.com/PurvDabhi",
-  summary: "Computer Engineering student from Marwadi University with hands-on experience in web development, UI/UX design, and WordPress customization. Skilled in AI, Machine Learning, and Cloud Computing, with a passion for combining technology and management to drive innovation. Currently interning as a WordPress Developer and UI/UX Designer.",
+  summary: "Computer Engineering student from Marwadi University with hands-on experience in web development and UI/UX design, specializing in creating intuitive, visually refined digital experiences. Proficient in tools such as Figma, Affinity Designer, Photoshop, and Illustrator, with a strong focus on interaction design, visual systems, and creative problem-solving. Skilled in blending design thinking with modern web technologies and emerging AI-driven workflows to build scalable, user-centered products, while actively exploring the intersection of technology, design, and management-driven innovation.",
   strengths: [
     "Strong analytical and troubleshooting ability",
     "Effective written and verbal communication",
@@ -36,17 +36,67 @@ export const PROFILE_DATA = {
       company: "Augmetic Infiniti LLP",
       period: "09/2024 - Present",
       location: "Ahmedabad, Gujarat",
-      details: "Designed responsive WordPress websites and custom plugins. Optimized WooCommerce layouts and checkout experiences. Created UI/UX wireframes and prototypes using Figma and Affinity Designer."
+      details: "Designed and developed responsive, production-ready WordPress websites with custom themes and plugins tailored to client requirements. Optimized WooCommerce product layouts and checkout flows to enhance usability and improve overall customer experience. Implemented custom functionalities and performance enhancements beyond default templates, ensuring scalable and maintainable solutions. Additionally, created UI/UX wireframes, high-fidelity prototypes, and interaction flows using Figma and Affinity Designer, collaborating closely with senior team members to review designs, test responsiveness, and maintain UI consistency across devices."
     }
   ]
 };
 
 export const PROJECTS: Project[] = [
   {
+    id: 'eventhive',
+    title: 'EventHive',
+    category: 'Event Platform',
+    description: 'Full-stack event booking platform with secure payments, real-time seat tracking, and QR-based tickets.',
+    date: '01/2026',
+    tags: ['MERN', 'Payments', 'Real-time'],
+    xp: 1000,
+    link: { url: 'https://eventhivev2.onrender.com', type: 'live' }
+  },
+  {
+    id: 'property-vacant',
+    title: 'Property Vacant',
+    category: 'WordPress Development',
+    description: 'Theme customization, responsive layouts, and content structuring for property management platform.',
+    date: '12/2025',
+    tags: ['WordPress', 'Responsive', 'Theme'],
+    xp: 920,
+    link: { url: 'https://propertyvacant.com/', type: 'live' }
+  },
+  {
+    id: 'hdl-world-food',
+    title: 'HDL World Food',
+    category: 'WordPress Development',
+    description: 'Custom pages and UI alignment with brand identity for food industry client.',
+    date: '11/2025',
+    tags: ['WordPress', 'Custom Pages', 'Branding'],
+    xp: 900,
+    link: { url: 'https://hdlworldfood.com/', type: 'live' }
+  },
+  {
+    id: 'aaa-pramukh-group',
+    title: 'AAA Pramukh Group',
+    category: 'WordPress Development',
+    description: 'Dynamic content sections and navigation optimization for real estate group.',
+    date: '10/2025',
+    tags: ['WordPress', 'Dynamic Content', 'Navigation'],
+    xp: 890,
+    link: { url: 'https://aaa.pramukhgroupgandhinagar.com/', type: 'live' }
+  },
+  {
+    id: 'spirit-chemtech',
+    title: 'Spirit Chemtech',
+    category: 'Design Testing',
+    description: 'UI consistency checks and responsiveness testing for chemical industry website.',
+    date: '12/2025',
+    tags: ['Testing', 'UI Review', 'QA'],
+    xp: 850,
+    link: { url: 'https://spiritchemtech.com/', type: 'live' }
+  },
+  {
     id: 'vikalp',
     title: 'Vikalp B2B',
     category: 'Marketplace Design',
-    description: 'Designed and prototyped a B2B textile marketplace using Figma. Utilized Variables and Styles to build a scalable and consistent UI system.',
+    description: 'Marketplace flows, buyer-seller dashboards, and scalable B2B interface design.',
     date: '12/2025',
     tags: ['Figma', 'System Design', 'B2B'],
     xp: 980,
@@ -56,7 +106,7 @@ export const PROJECTS: Project[] = [
     id: 'mantavya-news',
     title: 'Mantavya News',
     category: 'News Portal',
-    description: 'Redesigned the website UI/UX workflow to deliver a more intuitive and user-friendly experience for a 24/7 news platform.',
+    description: 'Improved typography, content hierarchy, and modern news layout redesign.',
     date: '12/2025',
     tags: ['UI/UX', 'Redesign', 'News'],
     xp: 890,
@@ -175,8 +225,8 @@ export const SKILLS: Skill[] = [
 ];
 
 export const ACHIEVEMENTS: Achievement[] = [
-  { id: '1', title: 'AWS Data Engineering', description: 'Big Data Pipeline Specialist', unlocked: true },
-  { id: '2', title: 'AWS Cloud Foundations', description: 'Cloud Infrastructure Architect', unlocked: true },
-  { id: '3', title: 'Enterprise Data Science', description: 'Gained practical insights into data science workflows', unlocked: true },
-  { id: '4', title: 'Laravel Pro', description: 'Infosys MVC Framework Training', unlocked: true }
+  { id: '1', title: 'AWS Data Engineering', description: 'Big Data Pipeline Specialist', unlocked: true, link: 'https://drive.google.com/file/d/1z1MdSn7EBtJCiCotxVc57mq5NzfDPp26/view' },
+  { id: '2', title: 'AWS Cloud Foundations', description: 'Cloud Infrastructure Architect', unlocked: true, link: 'https://drive.google.com/file/d/13T9kqWEXTAQqdhNWplL24TJ1Hea054CR/view' },
+  { id: '3', title: 'Enterprise Data Science', description: 'Gained practical insights into data science workflows', unlocked: true, link: 'https://drive.google.com/file/d/1cTfdRA6q-sqT15NTbopwxv18XwUAN_n3/view' },
+  { id: '4', title: 'Laravel Pro', description: 'Infosys MVC Framework Training', unlocked: true, link: 'https://drive.google.com/file/d/1f0gE7MSUzQCOrp0Z4aZ1hnuAU1CLnIuW/view' }
 ];

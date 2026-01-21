@@ -2,6 +2,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, useScroll, useTransform, AnimatePresence, useSpring } from 'framer-motion';
 import { PROJECTS as INITIAL_PROJECTS, SKILLS as INITIAL_SKILLS, PROFILE_DATA as INITIAL_PROFILE, ACHIEVEMENTS } from './constants';
+import { Project } from './types';
 
 // --- Global Audio Engine ---
 let audioCtx: AudioContext | null = null;
@@ -323,10 +324,10 @@ const ProwlerCursor: React.FC = () => {
 
   return (
     <>
-      <canvas ref={canvasRef} className="fixed inset-0 pointer-events-none z-[9999] opacity-70 will-change-transform" />
+      <canvas ref={canvasRef} className="fixed inset-0 pointer-events-none z-[20000] opacity-70 will-change-transform" />
       <div 
         ref={cursorRef}
-        className="fixed w-5 h-5 border-2 border-white z-[10000] pointer-events-none mix-blend-difference will-change-transform"
+        className="fixed w-5 h-5 border-2 border-white z-[20001] pointer-events-none mix-blend-difference will-change-transform"
       />
     </>
   );
@@ -336,7 +337,9 @@ const App: React.FC = () => {
   const [initialized, setInitialized] = useState(false);
   const [spiderSense, setSpiderSense] = useState(false);
   const [hasTriggeredSpiderSense, setHasTriggeredSpiderSense] = useState(false);
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [glitchTrigger, setGlitchTrigger] = useState(false);
+  const [isMuted, setIsMuted] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
   const { scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, { stiffness: 40, damping: 20 });
@@ -416,6 +419,69 @@ const App: React.FC = () => {
           <ProwlerGlitchEffect trigger={glitchTrigger} />
           <SpiderSenseEffect trigger={spiderSense} />
 
+          {/* Project Popup */}
+          <AnimatePresence>
+            {selectedProject && (
+              <motion.div 
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="fixed inset-0 bg-black/80 z-[15000] flex items-center justify-center p-4"
+                onClick={() => setSelectedProject(null)}
+              >
+                <motion.div 
+                  initial={{ scale: 0.8, rotate: -5 }}
+                  animate={{ scale: 1, rotate: 0 }}
+                  exit={{ scale: 0.8, rotate: 5 }}
+                  className="comic-panel p-6 sm:p-8 lg:p-12 bg-[#050505] max-w-2xl w-full max-h-[80vh] overflow-y-auto"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <div className="absolute top-0 right-0 p-2 sm:p-4 font-mono text-[8px] sm:text-xs text-zinc-700">PROJECT_INTEL.V2</div>
+                  <button 
+                    onClick={() => setSelectedProject(null)}
+                    className="absolute top-4 right-4 w-8 h-8 bg-red-600 text-white font-black text-lg hover:bg-red-500 transition-colors"
+                  >
+                    ×
+                  </button>
+                  
+                  <div className="flex justify-between items-center mb-6">
+                    <span className="font-mono text-[10px] bg-[#39ff14] text-black px-2 py-1 font-black">XP: {selectedProject.xp}</span>
+                    <span className="text-zinc-700 text-[10px] font-mono">{selectedProject.date}</span>
+                  </div>
+                  
+                  <h2 className="comic-font text-4xl sm:text-5xl lg:text-6xl text-[#39ff14] mb-4 italic uppercase">{selectedProject.title}</h2>
+                  <div className="text-purple-500 font-mono text-sm mb-6 uppercase">{selectedProject.category}</div>
+                  
+                  <p className="font-mono text-sm text-zinc-400 mb-8 uppercase leading-relaxed border-l-4 border-[#39ff14] pl-4">
+                    {selectedProject.description}
+                  </p>
+                  
+                  <div className="flex flex-wrap gap-2 mb-8">
+                    {selectedProject.tags.map(tag => (
+                      <span key={tag} className="text-xs border border-zinc-800 px-2 py-1 text-zinc-400 uppercase">{tag}</span>
+                    ))}
+                  </div>
+                  
+                  {selectedProject.link && (
+                    <motion.button 
+                      whileHover={{ scale: 1.05, rotate: -2 }}
+                      whileTap={{ scale: 0.95 }}
+                      onClick={() => {
+                        playMechanicalSfx('power-up');
+                        window.open(selectedProject.link!.url, '_blank');
+                      }}
+                      className="comic-font text-xl sm:text-2xl bg-white text-black px-6 py-3 shadow-[6px_6px_0px_#9d00ff] hover:shadow-[8px_8px_0px_#39ff14] transition-all uppercase italic"
+                    >
+                      {selectedProject.link.type === 'live' ? 'DEPLOY_MISSION' : 
+                       selectedProject.link.type === 'github' ? 'ACCESS_CODE' : 
+                       selectedProject.link.type === 'figma' ? 'SCAN_BLUEPRINT' : 'LAUNCH_PROJECT'}
+                    </motion.button>
+                  )}
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
           <div className="fixed top-4 left-4 lg:top-8 lg:left-8 z-[1000] font-mono text-[8px] sm:text-[10px] text-[#39ff14] pointer-events-none">
             <div className="flex items-center gap-1 sm:gap-2 mb-1">
               <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-red-600 animate-pulse rounded-full" />
@@ -424,7 +490,21 @@ const App: React.FC = () => {
             <div className="opacity-50 uppercase text-[7px] sm:text-[10px]">User: Purv Dabhi // Sector: Computer_Eng</div>
           </div>
 
-          <div className="fixed bottom-4 right-4 lg:bottom-8 lg:right-8 z-[1000]">
+          <div className="fixed bottom-4 right-4 lg:bottom-8 lg:right-8 z-[1000] flex gap-4">
+            <motion.button 
+              whileHover={{ scale: 1.1, rotate: 5 }}
+              whileTap={{ scale: 0.9 }}
+              onClick={() => {
+                playMechanicalSfx('click');
+                setIsMuted(!isMuted);
+                if (audioRef.current) {
+                  audioRef.current.muted = !isMuted;
+                }
+              }}
+              className="comic-font text-sm sm:text-lg lg:text-xl bg-black text-[#39ff14] border-2 border-[#39ff14] px-3 py-1 sm:px-4 sm:py-2 lg:px-4 lg:py-2 shadow-[4px_4px_0px_#9d00ff] hover:shadow-[6px_6px_0px_#9d00ff] transition-all uppercase"
+            >
+              {isMuted ? 'SIGNAL_MUTE' : 'EMIT_SIGNAL'}
+            </motion.button>
             <motion.button 
               whileHover={{ scale: 1.1, rotate: 5 }}
               whileTap={{ scale: 0.9 }}
@@ -451,7 +531,7 @@ const App: React.FC = () => {
                 </motion.p>
               </motion.div>
               <div className="absolute right-0 top-1/2 -translate-y-1/2 opacity-10 select-none">
-                <span className="comic-font text-[25vw] sm:text-[35vw] lg:text-[40vw] text-white">42</span>
+                <span className="comic-font text-[25vw] sm:text-[35vw] lg:text-[40vw] text-white">24</span>
               </div>
             </section>
 
@@ -518,7 +598,13 @@ const App: React.FC = () => {
                        <motion.div 
                         key={ach.id}
                         whileHover={{ x: 12 }}
-                        className="p-6 border-2 border-zinc-800 bg-black/40 hover:border-[#9d00ff] transition-all"
+                        className="p-6 border-2 border-zinc-800 bg-black/40 hover:border-[#9d00ff] transition-all cursor-pointer"
+                        onClick={() => {
+                          if (ach.link) {
+                            playMechanicalSfx('click');
+                            window.open(ach.link, '_blank');
+                          }
+                        }}
                        >
                          <div className="flex justify-between items-start">
                            <div>
@@ -561,7 +647,7 @@ const App: React.FC = () => {
                     className="comic-panel p-4 sm:p-6 lg:p-8 bg-[#080808] group cursor-pointer will-change-transform"
                     onClick={() => {
                       playMechanicalSfx('click');
-                      if (p.link) window.open(p.link.url, '_blank');
+                      setSelectedProject(p);
                     }}
                   >
                     <div className="flex justify-between items-center mb-4 sm:mb-6">
@@ -630,6 +716,7 @@ const App: React.FC = () => {
               <div className="mt-10 sm:mt-15 lg:mt-20 flex flex-col sm:flex-row justify-center gap-8 sm:gap-12 lg:gap-20 font-mono text-base sm:text-lg lg:text-xl font-black">
                 <a href={INITIAL_PROFILE.github} className="hover:text-purple-600 transition-colors">GITHUB</a>
                 <a href={INITIAL_PROFILE.linkedin} className="hover:text-purple-600 transition-colors">LINKEDIN</a>
+                <a href="https://instagram.com/purv.dabhi" className="hover:text-purple-600 transition-colors">INSTAGRAM</a>
                 <a href={`mailto:${INITIAL_PROFILE.email}`} className="hover:text-purple-600 transition-colors">EMAIL</a>
               </div>
               <p className="mt-10 sm:mt-15 lg:mt-20 font-mono text-[10px] sm:text-xs text-zinc-500 uppercase">
