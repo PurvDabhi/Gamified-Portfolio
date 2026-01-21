@@ -364,7 +364,7 @@ const App: React.FC = () => {
     setGlitchTrigger(true);
     setTimeout(() => setGlitchTrigger(false), 200);
     
-    const resumeUrl = 'https://drive.google.com/file/d/1GdFAqumMqLW9IaaN4QSuUDK_mfNJuaoG/view?usp=drive_link';
+    const resumeUrl = 'https://drive.google.com/file/d/1hzGDVbqC2QLFSkNr6Wvj7ueQmwZtyPi0/view?usp=drive_link';
     window.open(resumeUrl, '_blank');
   };
 
